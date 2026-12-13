@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="40" viewBox="0 0 192 40">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="#e6edf3">
+<path d="M191 0V30" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="13.200000000000001" y="16" fill="#a5d6ff" xml:space="preserve">●</text>
+<text x="30.0" y="16" fill="#e6edf3" xml:space="preserve">skills.json</text>
+<path d="M0 30H192" fill="none" stroke="#79c0ff" stroke-width="3"/>
+</g>
+</svg>

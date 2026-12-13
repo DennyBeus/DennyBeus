@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="40" viewBox="0 0 480 40">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="#e6edf3">
+<path d="M6 0V40M474 0V40" fill="none" stroke="#596675" stroke-width="1.5"/>
+<g transform="translate(0 -400)">
+<text x="12" y="416" fill="#9aa5b1" xml:space="preserve">16</text>
+<text x="60" y="416" fill="#e6edf3" xml:space="preserve">your team’s tools, and configure</text>
+<text x="12" y="436" fill="#9aa5b1" xml:space="preserve">17</text>
+<text x="60" y="436" fill="#e6edf3" xml:space="preserve">them to automate routine tasks.</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="40" viewBox="0 0 216 40">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="#e6edf3">
+<path d="M215 0V30" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<text x="7.200000000000001" y="16" fill="#d2a8ff" xml:space="preserve">●</text>
+<text x="24.0" y="16" fill="#e6edf3" xml:space="preserve">experience.log</text>
+<path d="M0 30H216" fill="none" stroke="#79c0ff" stroke-width="3"/>
+</g>
+</svg>

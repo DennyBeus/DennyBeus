@@ -1,92 +1,148 @@
-"""Draw the opening frame of the profile editor in its two README sizes."""
+"""Static adaptation of ASCII Magic's pieces/tab-bar.js (see licenses/ascii-magic-art.txt).
 
-from html import escape
+https://github.com/kailashsr38/ascii-magic-art/blob/main/pieces/tab-bar.js
+Keep the 80 x 20 cell layout. Cut it at tab and link boundaries for GitHub.
+"""
+
 import re
-from textwrap import wrap
+from html import escape
+
+# Key, filename, narrow label, width in cells, file marker
+FILES = (
+    ("about", "about.md", "about", 14, "#79c0ff"),
+    ("skills", "skills.json", "skills", 16, "#a5d6ff"),
+    ("projects", "projects.py", "repos", 16, "#7ee787"),
+    ("experience", "experience.log", "work", 18, "#d2a8ff"),
+    ("services", "services.md", "setup", 16, "#f2cc60"),
+)
+INK, MUTED, EDGE, RULE = "#e6edf3", "#9aa5b1", "#596675", "#30363d"
+BLUE, LILAC, STRING = "#79c0ff", "#d2a8ff", "#a5d6ff"
+CONTACTS = (("Website", "Web", 20), ("Telegram", "TG", 14),
+            ("LinkedIn", "LinkedIn", 18), ("Beus Research", "Research", 28))
 
 
-def editor(profile: dict, compact: bool = False) -> str:
-    width = 360 if compact else 846
-    gutter = 42 if compact else 65
-    text_x = gutter + (11 if compact else 21)
-    heading_size = 30 if compact else 46
-    body_size = 13 if compact else 17
-    role_size = 13 if compact else 16
-    row_step = 18 if compact else 24
-    title_y = 81 if compact else 103
-    marker = '<tspan fill="#79c0ff"># </tspan>'
-
-    roles = profile["title"].split(" | ")
-    role_lines = []
-    for role in roles:
-        if role_lines and len(role_lines[-1] + " · " + role) <= (36 if compact else 74):
-            role_lines[-1] += " · " + role
-        else:
-            role_lines.append(role)
-
-    sentences = re.split(r"(?<=[.!?])\s+", profile["bio"])
-    excerpt = next((s for s in sentences if s.startswith("I build ")), sentences[0])
-    body_lines = wrap(excerpt, width=36 if compact else 68)
-    role_y = title_y + (27 if compact else 34)
-    body_y = role_y + row_step * len(role_lines) + (10 if compact else 13)
-    status_y = body_y + row_step * (len(body_lines) - 1) + (35 if compact else 40)
-    height = status_y + (12 if compact else 15)
-
-    def row(y, number, markup, size, color, weight="400"):
-        delay = min(0.65 + 0.19 * number, 1.65)
-        effect = "heading" if number == 1 else "row"
-        return (
-            f'<g class="{effect}" style="--delay:{delay:.2f}s">'
-            f'<text x="{gutter - 12}" y="{y}" text-anchor="end" fill="#9198a1" '
-            f'font-size="{11 if compact else 13}">{number:02}</text>'
-            f'<text x="{text_x}" y="{y}" fill="{color}" font-size="{size}" '
-            f'font-weight="{weight}">{markup}</text></g>'
-        )
-
-    name = escape(profile["name"])
-    cursor = '<tspan class="cursor" fill="#58a6ff">▍</tspan>'
-    rows = [row(title_y, 1, marker + name + cursor, heading_size, "#f0f6fc", "700")]
-    for index, role in enumerate(role_lines):
-        rows.append(row(role_y + row_step * index, len(rows) + 1, escape(role), role_size, "#a5d6ff"))
-    for index, line in enumerate(body_lines):
-        rows.append(row(body_y + row_step * index, len(rows) + 1, escape(line), body_size, "#c9d1d9"))
-
-    footer_top = status_y - (18 if compact else 21)
-    status = "UTF-8" if compact else "Markdown  ·  UTF-8"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-  <title id="title">{name} · about.md</title>
-  <desc id="desc">{escape(profile["title"])}. {escape(excerpt)}</desc>
-  <style>
-    text {{ font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; }}
-    @media (prefers-reduced-motion: no-preference) {{
-      .heading {{ animation: type .65s steps({len(profile["name"]) + 1}) .22s backwards; }}
-      .cursor {{ animation: blink .56s steps(2) .88s 2; }}
-      .row {{ animation: reveal .32s ease-out var(--delay) backwards; }}
-      .underline {{ animation: trace .55s cubic-bezier(.65,0,.35,1) backwards; }}
-    }}
-    @keyframes type {{
-      from {{ clip-path: inset(0 {width-text_x-heading_size*1.2:.1f}px 0 0) view-box; }}
-      to {{ clip-path: inset(0 {width-text_x-heading_size*.6*(len(profile["name"])+3):.1f}px 0 0) view-box; }}
-    }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @keyframes reveal {{ from {{ opacity: 0; transform: translateY(3px); }} to {{ opacity: 1; transform: translateY(0); }} }}
-    @keyframes trace {{ from {{ transform: translateX({width-128}px); }} to {{ transform: translateX(0); }} }}
-  </style>
-  <rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="7" fill="#0d1117" stroke="#484f58"/>
-  <path d="M1 7Q1 1 7 1H{width-7}Q{width-1} 1 {width-1} 7V39H1Z" fill="#161b22"/>
-  <g fill="none" stroke="#30363d">
-    <path d="M1 39.5H{width-1} M127.5 1V39 M{gutter}.5 40V{footer_top} M1 {footer_top}.5H{width-1}"/>
-  </g>
-  <g font-size="{13 if compact else 14}">
-    <text x="17" y="25" fill="#79c0ff">◆</text>
-    <text x="38" y="25" fill="#f0f6fc">about.md</text>
-    <text x="{width-17}" y="25" fill="#a0a9b5" text-anchor="end">~/profile/</text>
-  </g>
-  <path class="underline" d="M1 39H127" fill="none" stroke="#58a6ff" stroke-width="2"/>
-  {''.join(rows)}
-  <g font-size="{11 if compact else 13}">
-    <text x="16" y="{status_y}" fill="#a0a9b5"><tspan fill="#79c0ff">⑂ </tspan>main</text>
-    <text x="{width-17}" y="{status_y}" text-anchor="end" fill="#a0a9b5">{status}</text>
-  </g>
+def svg(width, height, content):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="{INK}">
+{chr(10).join(content)}
+</g>
 </svg>
-'''
+"""
+
+
+def text(x, y, string, color=INK):
+    return (f'<text x="{x*12}" y="{y*20+16}" fill="{color}" '
+            f'xml:space="preserve">{escape(string)}</text>')
+
+
+def path(d, color, weight=1.5):
+    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{weight}"/>'
+
+
+def title(compact):
+    cols = 40 if compact else 80
+    title = "denny@beus: ~/profile"
+    w = cols * 12
+    return svg(w, 60, [
+        path(f"M6 60V16Q6 10 12 10H{w-12}Q{w-6} 10 {w-6} 16V60M6 50H{w-6}", EDGE),
+        text(2, 1, "●", "#ff7b72"), text(4, 1, "●", "#f2cc60"), text(6, 1, "●", "#7ee787"),
+        text((cols - len(title)) / 2, 1, title),
+    ])
+
+
+def contact(label, short, cells, compact):
+    first, last = label == CONTACTS[0][0], label == CONTACTS[-1][0]
+    w = cells * (6 if compact else 12)
+    parts = []
+    if first:
+        parts += [path("M6 0V40", EDGE),
+                  text(1 if compact else 3, 0, "16" if compact else "10", MUTED),
+                  text(1 if compact else 3, 1, "17" if compact else "11", MUTED),
+                  text(5 if compact else 7, 1, "▋")]
+    if last:
+        parts.append(path(f"M{w-6} 0V40", EDGE))
+    x = (5 if compact else 7) if first else 0
+    parts.append(text(x, 0, short if compact else f"[{label}]", BLUE))
+    return svg(w, 40, parts)
+
+
+def tab(file, active, compact):
+    key, name, short, cells, color = file
+    if compact:
+        name, cells = short, cells // 2
+    w = cells * 12
+    first, last = key == "about", key == "services"
+    parts = []
+    if first:
+        parts.append(path("M6 0V40", EDGE))
+    if last:
+        parts.append(path(f"M{w-6} 0V40", EDGE))
+    if not last:
+        parts.append(path(f"M{w-1} 0V30", RULE))
+    start = (cells - len(name)) / 2
+    if active and not compact:
+        parts.append(text(start - 1.4, 0, "●", color))
+    parts.append(text(start, 0, name, INK if active else MUTED))
+    parts.append(path(f"M{12 if first else 0} 30H{w-12 if last else w}",
+                      BLUE if active else RULE, 3 if active else 1.5))
+    return svg(w, 40, parts)
+
+
+def code(key, index, line, compact):
+    if not line:
+        return []
+    x, y = (5 if compact else 7), index + 5
+    if key == "skills":
+        parts = []
+        last = 0
+        for match in re.finditer(r'"(?:[^"\\]|\\.)*"', line):
+            parts.append(text(x + last, y, line[last:match.start()]))
+            color = BLUE if line[match.end():].startswith(":") else STRING
+            parts.append(text(x + match.start(), y, match.group(), color))
+            last = match.end()
+        parts.append(text(x + last, y, line[last:]))
+        return parts
+    if key == "experience":
+        color = LILAC if re.match(r"\[?\d{4}", line) else INK
+    elif key in ("projects", "services"):
+        interval = (5 if compact else 3) * (2 if key == "services" else 1)
+        color = BLUE if index % interval == 0 else INK
+    else:
+        color = BLUE if line.startswith("#") else INK
+    return [text(x, y, line, color)]
+
+
+def panes(file, lines, compact):
+    """Keep the links in separate strips, including the contacts on line 10."""
+    key, name, *_ = file
+    cols, step = (40, 5) if compact else (80, 3)
+    if len(lines) > 4 * step or any(len(line) > cols - (6 if compact else 9) for line in lines):
+        raise ValueError(f"{name} exceeds the editor grid")
+    w = cols * 12
+    footer = 5 + 4 * step
+    bounds = [3, 5 + step, 5 + step * 2, 5 + step * 3, 7 + step * 3, footer + 3]
+    for part, (start, end) in enumerate(zip(bounds, bounds[1:])):
+        height = (end - start) * 20
+        content = []
+        if not part:
+            content.append(text(2, 3, "~/profile/" + name, MUTED))
+        for i in range(max(0, start - 5), min(len(lines), end - 5)):
+            content.append(text(1 if compact else 3, i + 5, str(i+1).rjust(2), MUTED))
+            content.extend(code(key, i, lines[i], compact))
+            if key == "skills" and i == len(lines) - 1:
+                content.append(text((5 if compact else 7) + len(lines[i]), i+5, "▋"))
+        if part == 4:
+            y = footer * 20 + 10
+            bottom = end * 20 - 10
+            content.extend([
+                path(f"M12 {y}H{w-12}", RULE),
+                path(f"M6 {bottom-4}Q6 {bottom} 12 {bottom}H{w-12}Q{w-6} {bottom} {w-6} {bottom-4}", EDGE),
+                text(2, footer+1, "◆ main", LILAC),
+                text(11, footer+1, name if compact else f"5 files   {name}", MUTED),
+                text(cols-7 if compact else cols-26, footer+1,
+                     "UTF-8" if compact else f"Ln {len(lines)}, Col {len(lines[-1])+1}   UTF-8", MUTED),
+            ])
+        side = height - 14 if part == 4 else height
+        frame = path(f"M6 0V{side}M{w-6} 0V{side}", EDGE)
+        yield svg(w, height, [frame, f'<g transform="translate(0 {-start*20})">', *content, '</g>'])

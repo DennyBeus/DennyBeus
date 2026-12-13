@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="60" viewBox="0 0 960 60">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="#e6edf3">
+<path d="M6 0V60M954 0V60" fill="none" stroke="#596675" stroke-width="1.5"/>
+<g transform="translate(0 -160)">
+<text x="36" y="176" fill="#9aa5b1" xml:space="preserve"> 4</text>
+<text x="84" y="176" fill="#e6edf3" xml:space="preserve">  </text>
+<text x="108" y="176" fill="#79c0ff" xml:space="preserve">&quot;ai&quot;</text>
+<text x="156" y="176" fill="#e6edf3" xml:space="preserve">: [</text>
+<text x="192" y="176" fill="#a5d6ff" xml:space="preserve">&quot;AI, ML, and LLM integration&quot;</text>
+<text x="540" y="176" fill="#e6edf3" xml:space="preserve">, </text>
+<text x="564" y="176" fill="#a5d6ff" xml:space="preserve">&quot;RAG&quot;</text>
+<text x="624" y="176" fill="#e6edf3" xml:space="preserve">, </text>
+<text x="648" y="176" fill="#a5d6ff" xml:space="preserve">&quot;Agentic search&quot;</text>
+<text x="840" y="176" fill="#e6edf3" xml:space="preserve">],</text>
+<text x="36" y="196" fill="#9aa5b1" xml:space="preserve"> 5</text>
+<text x="84" y="196" fill="#e6edf3" xml:space="preserve">  </text>
+<text x="108" y="196" fill="#79c0ff" xml:space="preserve">&quot;integration&quot;</text>
+<text x="264" y="196" fill="#e6edf3" xml:space="preserve">: [</text>
+<text x="300" y="196" fill="#a5d6ff" xml:space="preserve">&quot;REST&quot;</text>
+<text x="372" y="196" fill="#e6edf3" xml:space="preserve">, </text>
+<text x="396" y="196" fill="#a5d6ff" xml:space="preserve">&quot;GraphQL&quot;</text>
+<text x="504" y="196" fill="#e6edf3" xml:space="preserve">, </text>
+<text x="528" y="196" fill="#a5d6ff" xml:space="preserve">&quot;MCP&quot;</text>
+<text x="588" y="196" fill="#e6edf3" xml:space="preserve">, </text>
+<text x="612" y="196" fill="#a5d6ff" xml:space="preserve">&quot;A2A&quot;</text>
+<text x="672" y="196" fill="#e6edf3" xml:space="preserve">],</text>
+<text x="36" y="216" fill="#9aa5b1" xml:space="preserve"> 6</text>
+<text x="84" y="216" fill="#e6edf3" xml:space="preserve">  </text>
+<text x="108" y="216" fill="#79c0ff" xml:space="preserve">&quot;engineering&quot;</text>
+<text x="264" y="216" fill="#e6edf3" xml:space="preserve">: [</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120">
+<rect width="100%" height="100%" fill="#0d1117"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" fill="#e6edf3">
+<path d="M6 0V106M474 0V106" fill="none" stroke="#596675" stroke-width="1.5"/>
+<g transform="translate(0 -440)">
+<path d="M12 510H468" fill="none" stroke="#30363d" stroke-width="1.5"/>
+<path d="M6 546Q6 550 12 550H468Q474 550 474 546" fill="none" stroke="#596675" stroke-width="1.5"/>
+<text x="24" y="536" fill="#d2a8ff" xml:space="preserve">◆ main</text>
+<text x="132" y="536" fill="#9aa5b1" xml:space="preserve">about.md</text>
+<text x="396" y="536" fill="#9aa5b1" xml:space="preserve">UTF-8</text>
+</g>
+</g>
+</svg>
